@@ -23,9 +23,9 @@ from tracker.market_monitor import market_cap_monitor
 TELEGRAM_BOT_TOKEN = os.environ["TELEGRAM_BOT_TOKEN"]
 TELEGRAM_CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
 
-MIN_MC = float(os.getenv("MIN_MC", "30000"))
+MIN_MC = float(os.getenv("MIN_MC", "25000"))
 MAX_MC = float(os.getenv("MAX_MC", "500000"))
-MIN_LIQ = float(os.getenv("MIN_LIQUIDITY", "6000"))
+MIN_LIQ = float(os.getenv("MIN_LIQUIDITY", "10000"))
 MIN_VOL = float(os.getenv("MIN_VOLUME", "5000"))
 MIN_VOL_5M = float(os.getenv("MIN_VOL_5M", "3000"))
 MIN_SCORE = int(os.getenv("MIN_SCORE", "80"))
