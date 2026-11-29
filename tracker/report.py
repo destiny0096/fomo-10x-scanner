@@ -1,4 +1,4 @@
-"""Human-readable Test 4 cohort summary generation."""
+"""Human-readable cohort summary generation with the correct test number."""
 from statistics import mean, median
 
 from .performance import current_multiple, milestone_hits, peak_multiple
@@ -19,7 +19,7 @@ def build_report(tokens: list[dict]) -> str:
     ]
 
     lines = [
-        "FOMO 10X TRACKER TEST 4",
+        f"FOMO 10X TRACKER TEST {test_number}",
         f"Qualified tokens: {count}/100",
         "",
         "Peak market-cap performance (highest observed sample):",
