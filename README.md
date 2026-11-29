@@ -1,4 +1,4 @@
-# FOMO 10X Scanner + Tracker Test 5
+# FOMO 10X Scanner + Tracker Test 7
 
 Solana token-discovery and Telegram alert scanner, with a separate 100-token performance tracker.
 
@@ -38,11 +38,11 @@ Recommended tracker settings:
 - `TRACKER_BACKUP_KEEP=28` — retain the latest 28 timestamped backups.
 - `TRACKER_EXPORT_PATH=/data/tracker_results.csv` — optional persistent CSV output path.
 
-Existing scanner filter variables (defaults shown):
+Test 7 scanner filter defaults (explicit hosting environment variables override these defaults):
 
-- `MIN_MC=30000`
+- `MIN_MC=25000`
 - `MAX_MC=500000`
-- `MIN_LIQUIDITY=6000`
+- `MIN_LIQUIDITY=10000`
 - `MIN_VOLUME=5000`
 - `MIN_VOL_5M=3000`
 - `MIN_SCORE=80`
