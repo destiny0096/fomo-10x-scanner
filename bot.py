@@ -192,7 +192,7 @@ async def tg(session, message):
 
 
 async def register_telegram_commands(session):
-    """Publish the supported commands in Telegram's command menu."""
+    """Publish supported commands in Telegram's default and private-chat menus."""
     url = (
         "https://api.telegram.org/"
         f"bot{TELEGRAM_BOT_TOKEN}/setMyCommands"
@@ -204,24 +204,32 @@ async def register_telegram_commands(session):
         {"command": "tracker_full", "description": "View detailed tracker status"},
     ]
 
-    try:
-        async with session.post(
-            url,
-            json={
-                "commands": commands,
-                "scope": {"type": "all_private_chats"},
-            },
-            timeout=20,
-        ) as response:
-            result = await response.json()
-            if response.status >= 400 or not result.get("ok"):
-                raise RuntimeError(
-                    f"Telegram setMyCommands failed ({response.status}): {result}"
+    # Set the default command list first, then explicitly set private chats.
+    # Menu registration is presentation-only and must never interrupt scanning.
+    for payload in (
+        {"commands": commands},
+        {
+            "commands": commands,
+            "scope": {"type": "all_private_chats"},
+        },
+    ):
+        try:
+            async with session.post(
+                url,
+                json=payload,
+                timeout=20,
+            ) as response:
+                result = await response.json()
+                if response.status >= 400 or not result.get("ok"):
+                    raise RuntimeError(
+                        f"Telegram setMyCommands failed ({response.status}): {result}"
+                    )
+                logging.info(
+                    "Telegram command menu registered successfully for scope %s",
+                    payload.get("scope", {"type": "default"}),
                 )
-        logging.info("Telegram command menu registered successfully")
-    except Exception:
-        # Menu registration is presentation-only; never interrupt scanning.
-        logging.exception("Could not register Telegram command menu")
+        except Exception:
+            logging.exception("Could not register Telegram command menu for scope %s", payload.get("scope", {"type": "default"}))
 
 
 def telegram_command_response(text):
