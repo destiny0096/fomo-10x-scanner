@@ -191,6 +191,39 @@ async def tg(session, message):
     await send_telegram_message(session, TELEGRAM_CHAT_ID, message)
 
 
+async def register_telegram_commands(session):
+    """Publish the supported commands in Telegram's command menu."""
+    url = (
+        "https://api.telegram.org/"
+        f"bot{TELEGRAM_BOT_TOKEN}/setMyCommands"
+    )
+    commands = [
+        {"command": "start", "description": "Open FOMO 10X Scanner"},
+        {"command": "help", "description": "View scanner guide and commands"},
+        {"command": "tracker", "description": "View current test progress"},
+        {"command": "tracker_full", "description": "View detailed tracker status"},
+    ]
+
+    try:
+        async with session.post(
+            url,
+            json={
+                "commands": commands,
+                "scope": {"type": "all_private_chats"},
+            },
+            timeout=20,
+        ) as response:
+            result = await response.json()
+            if response.status >= 400 or not result.get("ok"):
+                raise RuntimeError(
+                    f"Telegram setMyCommands failed ({response.status}): {result}"
+                )
+        logging.info("Telegram command menu registered successfully")
+    except Exception:
+        # Menu registration is presentation-only; never interrupt scanning.
+        logging.exception("Could not register Telegram command menu")
+
+
 def telegram_command_response(text):
     """Return a reply for supported bot commands, otherwise None."""
     if not text:
@@ -896,6 +929,9 @@ async def main():
             logging.info("Telegram startup status message delivered successfully")
         except Exception:
             logging.exception("Telegram startup status message failed; scanner will continue")
+
+        # Keep Telegram's slash-command menu in sync with the supported handlers.
+        await register_telegram_commands(session)
 
         command_listener_task = None
         if ENABLE_TELEGRAM_COMMAND_POLLING:
