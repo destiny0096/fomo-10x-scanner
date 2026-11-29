@@ -213,29 +213,49 @@ def telegram_command_response(text):
             "FOMO 10X — Scan. Track. Research."
         )
 
+    if command in {"/tracker", "/tracker_full"}:
+        try:
+            database = TrackerDatabase(timeout_seconds=2.0)
+            test_number = database.current_test_number()
+            count = database.count()
+            remaining = max(0, 100 - count)
+            return (
+                f"📊 FOMO 10X TRACKER STATUS\\n\\n"
+                f"Active test: Test {test_number}\\n"
+                f"Progress: {count}/100 qualified tokens\\n"
+                f"Remaining: {remaining}\\n"
+                f"Status: {'COMPLETE — awaiting report/export' if count >= 100 else 'COLLECTING'}\\n\\n"
+                "Previous completed test history is preserved. This command is read-only."
+            )
+        except Exception:
+            logging.exception("Could not read tracker status for Telegram command")
+            return "⚠️ Tracker status is temporarily unavailable. The scanner is continuing to run."
+
     if command == "/help":
         return (
-            "🚀 FOMO 10X Scanner — Help\n\n"
-            "FOMO 10X is an automated Solana memecoin scanning and research platform.\n\n"
-            "CORE FEATURES\n\n"
-            "1. 📡 AUTOMATED SCANNER\n"
-            "Automatically monitors Solana tokens and sends filtered alerts containing:\n"
-            "• Market cap\n"
-            "• Liquidity\n"
-            "• 24-hour trading volume\n"
-            "• Buying pressure\n"
-            "• 5-minute momentum\n"
-            "• Scanner score\n\n"
-            "2. 📊 PERFORMANCE TRACKER\n"
-            "Records qualified tokens in 100-token testing cohorts and monitors their market-cap performance over time.\n\n"
-            "3. 🧠 NARRATIVE & ATTENTION RESEARCH\n"
-            "Designed to evaluate token narratives, emerging trends and market attention as an additional research layer.\n\n"
-            "4. 🔐 TOKEN SECURITY\n"
-            "Checks token authorities, liquidity-pool status and sell-route availability.\n\n"
-            "COMMANDS\n"
-            "/start — Welcome message\n"
-            "/help — Platform guide\n\n"
-            "Scanner alerts and tracking operate automatically. No manual buy or sell commands are available.\n\n"
+            "🚀 FOMO 10X Scanner — Help\\n\\n"
+            "FOMO 10X is an automated Solana memecoin scanning and research platform.\\n\\n"
+            "CORE FEATURES\\n\\n"
+            "1. 📡 AUTOMATED SCANNER\\n"
+            "Automatically monitors Solana tokens and sends filtered alerts containing:\\n"
+            "• Market cap\\n"
+            "• Liquidity\\n"
+            "• 24-hour trading volume\\n"
+            "• Buying pressure\\n"
+            "• 5-minute momentum\\n"
+            "• Scanner score\\n\\n"
+            "2. 📊 PERFORMANCE TRACKER\\n"
+            "Records qualified tokens in 100-token testing cohorts and monitors their market-cap performance over time.\\n\\n"
+            "3. 🧠 NARRATIVE & ATTENTION RESEARCH\\n"
+            "Designed to evaluate token narratives, emerging trends and market attention as an additional research layer.\\n\\n"
+            "4. 🔐 TOKEN SECURITY\\n"
+            "Checks token authorities, liquidity-pool status and sell-route availability.\\n\\n"
+            "COMMANDS\\n"
+            "/start — Welcome message\\n"
+            "/help — Platform guide\\n"
+            "/tracker — Current test progress\\n"
+            "/tracker_full — Detailed tracker status\\n\\n"
+            "Scanner alerts and tracking operate automatically. No manual buy or sell commands are available.\\n\\n"
             "FOMO 10X — Scan. Track. Research."
         )
 
