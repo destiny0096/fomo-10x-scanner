@@ -19,7 +19,7 @@ def progress_message(count: int, tokens: list[dict]) -> str | None:
         return None
     test_number = int(tokens[0].get("test_number", 4)) if tokens else 4
     if count >= 100:
-        return f"🏁 FOMO TRACKER TEST {test_number} COMPLETE\n\n" + build_report(tokens)
+        return f"🏁 FOMO TRACKER TEST {test_number} COMPLETE\n\n" + build_report(tokens, test_number=test_number)
     return (
         f"📊 FOMO TRACKER TEST {test_number} UPDATE\n"
         f"Qualified tokens recorded: {count}/100\n"
