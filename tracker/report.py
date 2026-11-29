@@ -8,8 +8,10 @@ def _label(token: dict) -> str:
     return str(token.get("symbol") or token.get("name") or token.get("address") or "Unknown token")
 
 
-def build_report(tokens: list[dict]) -> str:
-    """Build a compact summary suitable for the final Telegram notification."""
+def build_report(tokens: list[dict], test_number: int | None = None) -> str:
+    """Build a summary labelled with the cohort number, not a stale hardcoded number."""
+    if test_number is None:
+        test_number = int(tokens[0].get("test_number", 4)) if tokens else 4
     count = len(tokens)
     peaks = [value for token in tokens if (value := peak_multiple(token)) is not None]
     currents = [
